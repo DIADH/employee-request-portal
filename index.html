@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="员工事务提交中心">
+  <title>员工事务中心</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="员工事务中心首页">
+        <span class="brand-mark" aria-hidden="true">企</span>
+        <span>
+          <strong>企业服务台</strong>
+          <small>Employee Service Desk</small>
+        </span>
+      </a>
+      <div class="user-chip">
+        <span class="avatar" aria-hidden="true">陈</span>
+        <span><strong>陈默</strong><small>产品设计部</small></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">EMPLOYEE REQUEST</p>
+        <h1 id="page-title">今天需要什么帮助？</h1>
+        <p>提交行政、人事、IT 或财务事务。信息越完整，处理就越快。</p>
+      </section>
+
+      <div class="content-grid">
+        <section class="form-card" aria-labelledby="form-title">
+          <div class="section-heading">
+            <div>
+              <span class="step-label">新建事务</span>
+              <h2 id="form-title">填写申请信息</h2>
+            </div>
+            <span class="required-note"><i>*</i> 为必填项</span>
+          </div>
+
+          <form id="request-form" novalidate>
+            <fieldset>
+              <legend>事务类型 <i>*</i></legend>
+              <div class="type-grid">
+                <label class="type-option">
+                  <input type="radio" name="request_type" value="人事服务" required>
+                  <span class="type-card"><b class="type-icon purple">人</b><span><strong>人事服务</strong><small>证明、考勤、福利</small></span></span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="request_type" value="IT 支持">
+                  <span class="type-card"><b class="type-icon blue">IT</b><span><strong>IT 支持</strong><small>账号、设备、系统</small></span></span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="request_type" value="行政事务">
+                  <span class="type-card"><b class="type-icon orange">行</b><span><strong>行政事务</strong><small>办公、门禁、采购</small></span></span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="request_type" value="财务报销">
+                  <span class="type-card"><b class="type-icon green">¥</b><span><strong>财务报销</strong><small>报销、发票、付款</small></span></span>
+                </label>
+              </div>
+              <p class="field-error" id="type-error"></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="request-title">事务标题 <i>*</i></label>
+              <input id="request-title" name="request_title" type="text" maxlength="50" placeholder="一句话概括你的需求" required>
+              <div class="field-meta"><span class="field-error" id="title-error"></span><span id="title-count">0 / 50</span></div>
+            </div>
+
+            <div class="field">
+              <label for="request-detail">详细说明 <i>*</i></label>
+              <textarea id="request-detail" name="request_detail" rows="6" maxlength="500" placeholder="请说明背景、遇到的问题和期望结果……" required></textarea>
+              <div class="field-meta"><span class="field-error" id="detail-error"></span><span id="detail-count">0 / 500</span></div>
+            </div>
+
+            <div class="row-fields">
+              <div class="field">
+                <label for="priority">优先级</label>
+                <select id="priority" name="priority">
+                  <option value="普通">普通</option>
+                  <option value="紧急">紧急</option>
+                  <option value="非常紧急">非常紧急</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="due-date">期望完成日期</label>
+                <input id="due-date" name="due_date" type="date">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="attachment">补充附件</label>
+              <label class="upload-box" for="attachment">
+                <span class="upload-icon" aria-hidden="true">＋</span>
+                <span><strong id="upload-title">点击上传文件</strong><small>支持图片、PDF 或 Office 文件，单个不超过 10MB</small></span>
+              </label>
+              <input class="visually-hidden" id="attachment" name="attachment" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx">
+              <p class="field-error" id="file-error"></p>
+            </div>
+
+            <label class="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <span>我确认以上信息真实准确，并同意通过邮件转发服务将信息发送给事务负责人。</span>
+            </label>
+            <p class="field-error" id="consent-error"></p>
+
+            <div class="form-actions">
+              <button class="button secondary" id="save-button" type="button">保存草稿</button>
+              <button class="button primary" id="submit-button" type="submit">提交事务 <span>→</span></button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="sidebar" aria-label="事务处理说明">
+          <section class="status-card">
+            <span class="status-icon" aria-hidden="true">✓</span>
+            <h2>提交后会发生什么？</h2>
+            <ol>
+              <li><span>1</span><div><strong>系统自动分派</strong><small>按事务类型流转到对应部门</small></div></li>
+              <li><span>2</span><div><strong>专员联系确认</strong><small>工作时间内通常 2 小时响应</small></div></li>
+              <li><span>3</span><div><strong>进度实时同步</strong><small>状态变化将通过企业邮箱通知</small></div></li>
+            </ol>
+          </section>
+          <section class="help-card">
+            <p>需要立即协助？</p>
+            <strong>拨打内部服务热线</strong>
+            <span class="service-id">QY13685753412</span>
+            <small>工作日 09:00–18:00</small>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

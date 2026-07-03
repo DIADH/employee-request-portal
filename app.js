@@ -128,6 +128,7 @@ function initialize_page() {
   const due_date = document.querySelector("#due-date");
 
   due_date.min = new Date().toISOString().split("T")[0];
+  document.querySelector("#next-url").value = `${window.location.origin}${window.location.pathname}?submitted=1`;
   restore_draft(form);
   show_submission_result();
   attachment.addEventListener("change", () => {
